@@ -6,7 +6,7 @@
 
 ## Screenshots
 
-![Glasshouse control tab with the Mic button](images/glasshouse-control.png)
+![Glasshouse control tab with the Mic button](images/glasshouse-control.jpg)
 ![TV app main screen](images/tv-main.png)
 ![Patches screen](images/tv-patches.png)
 
