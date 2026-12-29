@@ -1,0 +1,169 @@
+[
+  {
+    "id": "parakeet-tdt-110m-en",
+    "name": "Parakeet TDT 110M (quantized)",
+    "languages": [
+      "en"
+    ],
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet_tdt_transducer_110m-en-36000-int8.tar.bz2",
+    "folder": "./sherpa-onnx-nemo-parakeet_tdt_transducer_110m-en-36000-int8",
+    "sha256": "f628312e9fdf8686374cb01a69425c41732529d540860311f16f37cbc32cfe9b",
+    "bytes": 108035095,
+    "diskMB": 131,
+    "memoryMB": 190,
+    "speed": "about 0.9 s per second of speech",
+    "files": [
+      "encoder.int8.onnx",
+      "decoder.int8.onnx",
+      "joiner.int8.onnx",
+      "tokens.txt"
+    ],
+    "recommended": true
+  },
+  {
+    "id": "moonshine-tiny-en",
+    "name": "Moonshine tiny-en (quantized)",
+    "languages": [
+      "en"
+    ],
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-moonshine-tiny-en-quantized-2026-02-27.tar.bz2",
+    "folder": "sherpa-onnx-moonshine-tiny-en-quantized-2026-02-27",
+    "sha256": "9ec31b342d8fa3240c3b81b8f82e1cf7e3ac467c93ca5a999b741d5887164f8d",
+    "bytes": 29858559,
+    "diskMB": 44,
+    "memoryMB": 120,
+    "speed": "about 0.5 s per second of speech",
+    "files": [
+      "encoder_model.ort",
+      "decoder_model_merged.ort",
+      "tokens.txt",
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "moonshine-base-en",
+    "name": "Moonshine base-en (quantized)",
+    "languages": [
+      "en"
+    ],
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-moonshine-base-en-quantized-2026-02-27.tar.bz2",
+    "folder": "sherpa-onnx-moonshine-base-en-quantized-2026-02-27",
+    "sha256": "43232c1d13013d37317163baec3135bd771a186a4356f28c889bab453bb0e891",
+    "bytes": 111266225,
+    "diskMB": 141,
+    "memoryMB": 320,
+    "speed": "about 0.9 s per second of speech",
+    "files": [
+      "encoder_model.ort",
+      "decoder_model_merged.ort",
+      "tokens.txt",
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "phonon-2.5",
+    "name": "Phonon 2.5",
+    "languages": [
+      "bg",
+      "hr",
+      "cs",
+      "da",
+      "nl",
+      "en",
+      "et",
+      "fi",
+      "fr",
+      "de",
+      "el",
+      "hu",
+      "it",
+      "lv",
+      "lt",
+      "mt",
+      "pl",
+      "pt",
+      "ro",
+      "ru",
+      "sk",
+      "sl",
+      "es",
+      "sv",
+      "uk"
+    ],
+    "description": "Multilingual speech recognition for European languages. Accuracy can drop when you switch languages in the same phrase. Runs fastest on CPUs with dot-product support.",
+    "engine": "phonon",
+    "url": "https://huggingface.co/eschmidbauer/phonon-2.5-c/resolve/d137463efa79e61f8eecd528fe3760f53af5a1f5/phonon-2.5-c-weights-v1.tar.gz",
+    "folder": "c_weights",
+    "gzip": true,
+    "sha256": "ed622ca97bc4ec044c7ba5fb69c10985b1b3897e600dbf611840d9a0692b4cfe",
+    "bytes": 183463606,
+    "diskMB": 244,
+    "memoryMB": 440,
+    "headroomMB": 160,
+    "files": [
+      "weights.bin",
+      "weights.json",
+      "tokens.txt"
+    ]
+  },
+  {
+    "id": "fastconformer-en",
+    "name": "FastConformer English (quantized)",
+    "languages": [
+      "en"
+    ],
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-fast-conformer-transducer-en-24500-int8.tar.bz2",
+    "folder": "./sherpa-onnx-nemo-fast-conformer-transducer-en-24500-int8",
+    "sha256": "0a3323333a70360b6d85bc88b076ccaeeb31e90ce8cc1b72f322ba85d8d0632d",
+    "bytes": 107976970,
+    "diskMB": 131,
+    "memoryMB": 190,
+    "description": "English only.",
+    "files": [
+      "tokens.txt",
+      "joiner.int8.onnx",
+      "decoder.int8.onnx",
+      "encoder.int8.onnx"
+    ]
+  },
+  {
+    "id": "fastconformer-es",
+    "name": "FastConformer Spanish (quantized)",
+    "languages": [
+      "es"
+    ],
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-fast-conformer-transducer-es-1424-int8.tar.bz2",
+    "folder": "./sherpa-onnx-nemo-fast-conformer-transducer-es-1424-int8",
+    "sha256": "d6d29ffd560c366da1b177b71e79d8733a9a9910dd1ace282d9bfae94e056210",
+    "bytes": 107246685,
+    "diskMB": 131,
+    "memoryMB": 190,
+    "description": "Spanish only.",
+    "files": [
+      "tokens.txt",
+      "joiner.int8.onnx",
+      "decoder.int8.onnx",
+      "encoder.int8.onnx"
+    ]
+  },
+  {
+    "id": "fastconformer-de",
+    "name": "FastConformer German (quantized)",
+    "languages": [
+      "de"
+    ],
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-transducer-stt_de_fastconformer_hybrid_large_pc-int8.tar.bz2",
+    "folder": "./sherpa-onnx-nemo-transducer-stt_de_fastconformer_hybrid_large_pc-int8",
+    "sha256": "73b3cce9f94a19fc04bc54b55abd576b622e3925a84ddd554a95e5984bc11677",
+    "bytes": 108124747,
+    "diskMB": 131,
+    "memoryMB": 190,
+    "description": "German only.",
+    "files": [
+      "tokens.txt",
+      "joiner.int8.onnx",
+      "decoder.int8.onnx",
+      "encoder.int8.onnx"
+    ]
+  }
+]

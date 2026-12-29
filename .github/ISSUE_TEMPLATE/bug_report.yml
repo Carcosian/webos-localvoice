@@ -1,0 +1,38 @@
+name: Report a problem
+description: Something in this fork does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Everything posted here is public. Remove names, addresses and anything private first.
+  - type: input
+    id: tv
+    attributes:
+      label: TV model and webOS version
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: App versions (TV, phone, PC)
+      description: Write "not used" for an app you do not use.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What you expected, and what happened
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Debug log (optional)
+      description: It includes the words you spoke. Read it and remove anything private before pasting.
+      render: text

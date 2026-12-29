@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Local Voice</title>
+  <link rel="stylesheet" href="gradient.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap" id="main">
+    <header class="topline">
+      <div class="brand">
+        <h1>Local Voice <span>/ speech recognition on this TV <span id="version"></span></span></h1>
+        <div class="meta-line" id="status" role="status">checking</div>
+      </div>
+      <button class="ctl primary" id="toggle" disabled>Checking…</button>
+      <span class="demo-tag" id="demoTag" hidden>demo</span>
+      <div class="state-pill unknown" id="pill"><span class="dot"></span><span id="pillText">checking</span></div>
+    </header>
+    <div class="banner" id="banner" hidden></div>
+
+    <div class="main">
+      <div class="pane-left">
+        <section class="card">
+          <div class="section-label">Microphone level</div>
+          <div class="row">
+            <button class="ctl" id="tune" data-tip="Set up listens to a test phrase and picks a speech level. A lower level picks up a quieter voice.">Set up microphone</button>
+            <button class="ctl step" id="less" aria-label="Lower the speech level">&minus;</button>
+            <span id="speech">Speech level</span>
+            <button class="ctl step" id="more" aria-label="Raise the speech level">+</button>
+          </div>
+          <div id="meter"><i id="fill"></i><b id="mark"></b></div>
+          <p id="tuneNote" class="note"></p>
+        </section>
+
+        <div class="pair">
+        <section class="card">
+          <div class="section-label">Mic button</div>
+          <button class="ctl" id="buttonMode" data-tip="Hold only listens while the button is held, so a stray or repeated press does nothing. Tap or hold also listens after a tap, until you pause. If the TV then starts listening by itself, turn on the repeated press fix in Patches or go back to Hold only.">Hold only</button>
+        </section>
+
+        <section class="card">
+          <div class="section-label">Quiet wait (remote)</div>
+          <button class="ctl step" id="quietLess" data-tip="How long the remote's microphone waits in silence after you speak before it stops by itself. Shorter is faster; longer allows pauses. Letting go of a held button stops at once." aria-label="Shorter quiet wait">&minus;</button>
+          <span id="quiet">0.8 s</span>
+          <button class="ctl step" id="quietMore" data-tip="How long the remote's microphone waits in silence after you speak before it stops by itself. Shorter is faster; longer allows pauses. Letting go of a held button stops at once." aria-label="Longer quiet wait">+</button>
+        </section>
+        </div>
+
+        <div class="pair">
+        <section class="card">
+          <div class="section-label">On screen</div>
+          <button class="ctl" id="toasts" data-tip="Voice shows its status as small pop-up messages, which leave the keyboard open. With toasts off, nothing is shown.">Toasts: off</button>
+        </section>
+
+        <section class="card">
+          <div class="section-label">Performance</div>
+          <button class="ctl" id="engine" data-tip-from="engineNote">Always loaded</button>
+          <p id="engineNote" class="note"></p>
+        </section>
+        </div>
+
+        <section class="card grow">
+          <div class="section-label">Try it</div>
+          <p id="tryHow">Hold the remote's microphone button, speak and let go.</p>
+          <div id="test" class="empty">Your words appear here</div>
+          <p class="note">Voice also works in other text boxes, in YouTube, and with an app's own microphone button.</p>
+        </section>
+      </div>
+      <div class="pane-right">
+        <section class="card">
+          <div class="section-label">Speech model</div>
+          <button class="ctl wide" id="model" data-tip="Download, switch or delete speech models.">Speech models</button>
+          <p id="modelNote" class="note"></p>
+        </section>
+        <section class="card menu">
+          <div class="section-label">Setup</div>
+          <button class="ctl wide" id="myDevices" data-tip="Pair a PC or phone to recognise speech for this TV.">Devices</button>
+          <button class="ctl wide" id="myPatches" data-tip="Extra support for Nuvio, Jellyfin, YouTube and Glasshouse, and a fix for repeated mic presses.">Patches</button>
+          <button class="ctl wide" id="myWords" data-tip="Add your own word to say in place of an app’s name.">My words</button>
+        </section>
+        <section class="card">
+          <div class="section-label">Troubleshooting</div>
+          <button class="ctl wide" id="debug" data-tip="Records each phrase, including what you said and which app it went to, until the TV reboots. Turning it off deletes it.">Debug log: off</button>
+        </section>
+      </div>
+    </div>
+
+    <footer>Nothing you say leaves the TV &middot; audio is never saved</footer>
+  </div>
+
+  <div class="wrap" id="panel">
+    <header class="topline">
+      <div class="brand">
+        <h1>Speech models <span>/ downloaded to this TV</span></h1>
+        <div class="meta-line" id="space"></div>
+      </div>
+      <button class="ctl" id="closePanel">Close</button>
+    </header>
+    <div class="gauges" id="gauges">
+      <div class="gauge"><div class="gauge-label"><b>Disk</b><span id="diskText"></span></div><div class="bar white"><i id="diskFill"></i></div></div>
+      <div class="gauge"><div class="gauge-label"><b>Memory</b><span id="memText"></span></div><div class="bar white"><i id="memFill"></i></div></div>
+    </div>
+    <div class="scroll" id="scroller">
+      <div id="loading"><i class="spinner"></i>Loading models</div>
+      <div id="list"></div>
+    </div>
+  </div>
+  <style>
+    #patches p { margin: 4px 0 22px; }
+    #patches button { display: block; width: 340px; margin: 0 0 10px; text-align: left; }
+    #devices button { margin: 6px 10px 6px 0; }
+    #pairCode { font-size: 72px; letter-spacing: 12px; min-height: 90px; }
+    #words, #patches, #devices { display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 20; background: #101014; color: #fff; padding: 32px 48px; overflow-y: auto; }
+    #words button, #words input { margin: 6px 10px 6px 0; }
+    #wordInput { font-size: 20px; padding: 8px 12px; width: 280px; }
+    #wordInput:focus { outline: 3px solid #fff; }
+    #wordList span { display: inline-block; width: 280px; font-size: 20px; }
+  </style>
+  <div id="patches">
+    <h1>Patches</h1>
+    <button class="ctl" id="nuviopatch" data-tip="Speak on the Nuvio search screen without selecting the box. Fully close Nuvio after changing.">Nuvio patch: off</button>
+    <button class="ctl" id="jellyfinpatch" data-tip="Speak on the Jellyfin search screen without selecting the box. Fully close Jellyfin after changing.">Jellyfin patch: off</button>
+    <button class="ctl" id="ytpatch" data-tip="Searches without reloading YouTube AdFree (tested with 0.5.3). Turn off if voice search stops working there. Reopen YouTube after changing.">YouTube patch: off</button>
+    <button class="ctl" id="glasspatch" data-tip="Adds a Mic button to Glasshouse's remote. Reboot the TV after changing.">Glasshouse patch: off</button>
+    <button class="ctl" id="pressfix" data-tip="Stops old mic presses being sent again, which can show a network popup or start Listening by itself. It is safe to try: it changes no files on your TV and will not apply if your TV’s software does not match. Tested only on an LG C6. If the screen freezes or goes black, reboot the TV.">Repeated press fix: off</button>
+    <p class="note go" id="patchNote" role="status"></p>
+    <button class="ctl" id="patchClose">Close</button>
+  </div>
+  <div id="devices">
+    <h1>Devices</h1>
+    <p class="note">A PC and a phone can recognise speech for this TV. Each must be paired once. Use this only on a home network you trust: audio and text are not encrypted.</p>
+    <p id="pairCode" role="status"></p>
+    <p class="note" id="pairNote"></p>
+    <button class="ctl primary" id="pairStart">Pair a device</button>
+    <button class="ctl" id="forgetPc">Forget PC</button>
+    <button class="ctl" id="forgetPhone">Forget phone</button>
+    <button class="ctl" id="pairClose">Close</button>
+  </div>
+    <div id="words">
+    <h1>My words</h1>
+    <p class="note">An extra word you can say in place of an app's name, such as "stream Breaking Bad". Use one everyday word.</p>
+    <input id="wordInput" type="text" maxlength="20" placeholder="New word">
+    <button class="ctl" id="wordApp">For: Nuvio</button>
+    <button class="ctl primary" id="wordAdd">Add</button>
+    <button class="ctl" id="wordClose">Close</button>
+    <p class="note" id="wordNote" role="status"></p>
+    <div id="wordList"></div>
+  </div>
+  <script src="demo.js"></script>
+  <script src="level.js"></script>
+  <script src="modelview.js"></script>
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+  <script src="tip.js"></script>
+  <script src="pair.js"></script>
+</body>
+</html>
