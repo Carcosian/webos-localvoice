@@ -1,5 +1,15 @@
 # Local Voice (modified fork)
 
+> AI assistance: this fork's changes were made with the help of AI (Claude). It has been tested on limited hardware. Use it at your own risk.
+
+![Voice search from Glasshouse: Jellyfin, Nuvio and YouTube](images/demo.gif)
+
+## Screenshots
+
+![Glasshouse control tab with the Mic button](images/glasshouse-control.png)
+![TV app main screen](images/tv-main.png)
+![Patches screen](images/tv-patches.png)
+
 A fork of [golololologol/webos-localvoice](https://github.com/golololologol/webos-localvoice), itself a fork of [haywirephoenix/webos-localvoice](https://github.com/haywirephoenix/webos-localvoice). It adds:
 
 - `app/`: phone and PC recognition, saved words, and optional patches for YouTube, Nuvio, Jellyfin and Glasshouse.
