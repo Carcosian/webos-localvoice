@@ -2,7 +2,7 @@
 """Serve the app's page in demo mode on this PC: python tools/demo.py [port]
 
 Then open http://localhost:8124/ (add ?state=blocked and so on; see app/demo.js). The page is served
-from app/, and the card from card/ at card/, laid out as the package lays them out on the TV.
+from app/.
 """
 import functools
 import http.server
@@ -13,16 +13,6 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
-    def translate_path(self, path):
-        path = path.split("?", 1)[0].split("#", 1)[0]
-        if path == "/card/level.js":
-            return str(ROOT / "app/level.js")
-        if path.startswith("/card/orb/"):
-            return str(ROOT / "orb" / path[len("/card/orb/"):])
-        if path.startswith("/card/"):
-            return str(ROOT / "card" / path[len("/card/"):])
-        return super().translate_path(path)
-
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()

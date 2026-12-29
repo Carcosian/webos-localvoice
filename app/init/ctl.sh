@@ -238,8 +238,8 @@ kill_copies() {
 }
 lgws_on() { [ -L "$LGWS_LINK" ] && [ -f "$LGWS_CTL" ]; }
 lgws_busy() { [ "$(sh "$LGWS_CTL" job 2>/dev/null)" = job=running ]; }
-# A window's type is fixed per app and a package holds one app, so the card ships as a package
-# inside this one. Without it the service falls back to toasts.
+# Versions up to 1.0.0 installed a status card as a second app. It is no longer used, so it is
+# removed from a TV that still has it.
 card_call() {
     luna-send -i "luna://com.webos.appInstallService/dev/$1" "$2" >/dev/null 2>&1 &
     p=$!
@@ -269,11 +269,8 @@ blocked_reason() {
         echo "the microphone service is turned off"
     fi
 }
-install_card() {
-    grep -qs "$(cat "$APP/card/version")" "/media/developer/apps/usr/palm/applications/$CARD/appinfo.json" && return
-    card_call install "{\"id\":\"$CARD\",\"ipkUrl\":\"$APP/card/card.ipk\",\"subscribe\":true}"
-}
 remove_card() { card_call remove "{\"id\":\"$CARD\",\"subscribe\":true}"; }
+remove_old_card() { [ ! -d "/media/developer/apps/usr/palm/applications/$CARD" ] || remove_card; }
 
 start() {
     # The log and what the service keeps are for root alone.
@@ -281,7 +278,7 @@ start() {
     mkdir -p "$RUN"
     chmod 700 "$RUN"
     node "$APP/service/models.js" migrate >/dev/null 2>&1
-    ( trap '' HUP; install_card ) </dev/null >/dev/null 2>&1 &
+    ( trap '' HUP; remove_old_card ) </dev/null >/dev/null 2>&1 &
     node "$APP/service/pressfix.js" apply >/dev/null 2>&1
     # enable is waiting for lifesgoodwithoutspying: resume starts the service.
     [ "$(waiting_json)" = true ] && { json true ""; return; }
@@ -588,7 +585,7 @@ case "$1" in
                 done
             ) </dev/null >/dev/null 2>&1 &
         fi
-        ( trap '' HUP; remove_card ) </dev/null >/dev/null 2>&1 &
+        ( trap '' HUP; remove_old_card ) </dev/null >/dev/null 2>&1 &
         json true ""
         ;;
     *)

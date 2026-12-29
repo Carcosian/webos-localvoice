@@ -31,7 +31,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache"
 APP = "com.haywire.localvoice"
-CARD = APP + ".card"
 SHERPA = "2.0.1"
 PHONON = "510e1f77c7d596f36f70c0f4c793c66cc632c7fb"
 GITHUB = "https://github.com/k2-fsa/sherpa-onnx/releases/download/"
@@ -270,16 +269,7 @@ def main():
     args = parser.parse_args()
     info = json.loads((ROOT / "app/appinfo.json").read_text())
     version = info["version"]
-    card_files = app_files("card") + [("icon.png", (ROOT / "app/icon.png").read_bytes(), 0o644),
-                                      ("level.js", (ROOT / "app/level.js").read_bytes(), 0o644)]
-    # The orb, built in the AI-Orb project and copied into orb/ (see orb/README.md), and its look.
-    card_files += [("orb/" + n, (ROOT / "orb" / n).read_bytes(), 0o644) for n in ("ai-orb.js", "orb.config.json", "LICENSE")]
-    card, _ = package(CARD, version, card_files, "The status card of Local Voice")
     files = app_files() + [("runtime/" + n, d, m) for n, d, m in runtime_files(args.phonon)]
-    files += [("card/card.ipk", card, 0o644), ("card/version", ('"version": "%s"' % version).encode(), 0o644)]
-    # The card's page as well, for the app's demo mode, which shows it in a frame.
-    files += [("card/" + n, d, m) for n, d, m in card_files if n.endswith((".html", ".css", ".js", ".json"))
-              and n != "appinfo.json"]
     ipk, size = package(APP, version, files, "Speech recognition that runs on the TV")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)

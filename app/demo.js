@@ -1,10 +1,10 @@
-// Demo mode: made-up data in place of the TV's service, and the voice card over the page, playing a
+// Demo mode: made-up data in place of the TV's service, playing a
 // pretend phrase every ten seconds. On a PC it starts by itself (there is no service bridge); on the
 // TV, launch the app with {"demo":true}. Choose where it starts with "state" (or ?state= on a PC):
-// on (the default), off, starting, blocked, error, nomodel, download, noroot. "card" picks what the card
-// shows: cycle (the default) plays the stages in turn; listening, recognising, heard, nothing (nothing
-// heard) or error keeps one stage on screen; false hides the card. words=false starts with the words left off the card,
-// and text= or voice= keeps one of the test phrases or voices (see test_inputs). look=pill shows the card's other look in place of the orb.
+// on (the default), off, starting, blocked, error, nomodel, download, noroot. "stage" picks what the
+// pretend microphone does: cycle (the default) plays the stages in turn; listening, recognising,
+// heard or nothing keeps one. text= or voice= keeps one of the test phrases or voices (see
+// test_inputs).
 // Plain ES5, for the older web engines of webOS 5 and 6.
 window.LV_DEMO = (function () {
   'use strict';
@@ -17,9 +17,9 @@ window.LV_DEMO = (function () {
   var look = options.state || 'on';
   // ---------- The pretend phrase ----------
   // Each round says the next of test_inputs in the next of test_voices, which scale the voice's
-  // loudness: whisper stays under the default speech level of 150, quiet crosses it now and then,, and loud reaches the
-  // orb's loudness warning. text= or voice= (a name) keeps one of them.
-  var test_inputs = ["Hello", "This is a test.", "Local voice is great!", "I love this new orb"];
+  // loudness: whisper stays under the default speech level of 150, quiet crosses it now and then, and loud goes well
+  // over it. text= or voice= (a name) keeps one of them.
+  var test_inputs = ["Hello", "This is a test.", "Local voice is great!", "Search for The Lion King"];
   var test_voices = [{name: 'whisper', gain: 0.08}, {name: 'quiet', gain: 0.3}, {name: 'normal', gain: 1},
                      {name: 'loud', gain: 2.2}];
   var ROUND = 10;
@@ -29,7 +29,7 @@ window.LV_DEMO = (function () {
     var chosen = test_voices.filter(function (v) { return v.name === options.voice; })[0];
     return chosen || test_voices[round() % test_voices.length];
   }
-  var stage = options.card === undefined || options.card === true ? 'cycle' : options.card;
+  var stage = options.stage || 'cycle';
   var start = Date.now();
   function second() { return ((Date.now() - start) / 1000) % ROUND; }
   function phase() {
@@ -153,48 +153,19 @@ window.LV_DEMO = (function () {
   Bridge.prototype.cancel = function () { clearInterval(this.feed); };
   window.PalmServiceBridge = Bridge;
 
-  // ---------- The card ----------
-  // On the TV the card is its own floating window; here it is a frame over the page. The service
-  // would relaunch it for each new state, so this does the same.
-  var tag = null, frame = null, shown = '', shownWords = true, card = {};
-  function relaunch(c) {
-    card = c;
-    var w = frame && frame.contentWindow;
-    if (w && w.document) w.document.dispatchEvent(new Event('webOSRelaunch'));
-  }
-  var CARDS = {
-    listening: {state: 'listening', message: 'Listening'},
-    recognising: {state: 'recognising', message: 'Recognising'},
-    heard: {state: 'heard'},
-    nothing: {state: 'error', message: 'Nothing heard', nothing: true},
-    error: {state: 'error', message: 'The microphone is not available'}
-  };
+  // ---------- The demo's label and text box ----------
+  var tag = null, shown = '';
   function play() {
     var p = st.running || stage !== 'cycle' ? phase() : 'idle';
-    if (p === shown && st.words === shownWords) return;
+    if (p === shown) return;
     shown = p;
-    shownWords = st.words;
-    var c = CARDS[p] || {state: 'close'};
-    c.hold = stage !== 'cycle';   // a chosen stage stays on screen
-    c.words = st.words;
-    if (options.look) c.look = options.look;
-    if (options.note && (p === 'listening' || p === 'recognising')) c.note = options.note === true ? (p === 'listening' ? 'Keep holding' : 'Please wait') : options.note;
     if (p === 'heard') typed = words();
     if (tag) tag.textContent = 'demo · ' + voice().name;
-    relaunch(c);
   }
-  if (options.card !== false) {
-    document.addEventListener('DOMContentLoaded', function () {
-      frame = document.createElement('iframe');
-      frame.src = 'card/index.html';
-      frame.className = 'demo-card';
-      document.body.appendChild(frame);
-      setInterval(play, 50);
-    });
-  }
+  setInterval(play, 50);
   document.addEventListener('DOMContentLoaded', function () {
     tag = document.getElementById('demoTag');
     if (tag) tag.hidden = false;
   });
-  return {Bridge: Bridge, card: function () { return card; }};
+  return {Bridge: Bridge};
 })();

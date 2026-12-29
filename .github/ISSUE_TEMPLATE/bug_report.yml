@@ -4,7 +4,7 @@ labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: Everything posted here is public. Remove names, addresses and anything private first.
+      value: Everything posted here is public. Remove names, addresses and anything private first. Please check FAQ.md in the repository before reporting.
   - type: input
     id: tv
     attributes:

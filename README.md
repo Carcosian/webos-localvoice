@@ -8,6 +8,8 @@ A fork of [golololologol/webos-localvoice](https://github.com/golololologol/webo
 
 **Security:** use on a home network you trust, and nowhere else. The TV, PC and phone only accept requests signed with a key made when you pair them, but audio and text are **not encrypted**, so others on the network can listen in. Someone actively intercepting the network at the moment of pairing could also get in. One exception to signing: Glasshouse's Mic button runs in a web browser, so the TV accepts it from the paired phone's address; someone faking that address could start the phone listening.
 
+Something not working? See the [FAQ](FAQ.md).
+
 ## Setup
 
 You need a rooted LG webOS TV with the Homebrew Channel. [cani.rootmy.tv](https://cani.rootmy.tv/) shows whether your model and firmware can be rooted and how. After rooting, turn off automatic firmware updates, which can remove root.
@@ -76,7 +78,7 @@ Models are downloaded separately, each under its own licence. Some are **not** o
 
 ## Report a problem
 
-[Open an issue](../../issues/new/choose) on this repository. Please report problems with this fork here, not to the original authors.
+Check the [FAQ](FAQ.md) first. [Open an issue](../../issues/new/choose) on this repository. Please report problems with this fork here, not to the original authors.
 
 Give your TV model, webOS version, the app versions, what you did and what happened. A debug log helps: turn it on in the TV app, make the problem happen again, and copy `/tmp/localvoice/log.txt` from the TV before rebooting. Then turn the log off, which deletes it. The log includes the words you spoke, so remove anything private before posting it.
 
@@ -137,7 +139,5 @@ Run the tests with `node tests/detector.test.js`, `node tests/ctl.test.js`, `nod
 MIT, see [LICENSE](LICENSE). The package includes third-party libraries, listed in [THIRD-PARTY.md](THIRD-PARTY.md). Speech models are downloaded separately.
 
 ## Thanks
-
-The voice orb is based on the work of [AI-Orb](https://github.com/weeeha/AI-Orb) by Nick Vyhouski (weeeha), under the MIT licence, with many changes for Local Voice: one finish with an adjustable ring, a look for each state that reacts to how loud you are, error and no-input states, a see-through body, a grow and shrink animation, and a plain-JavaScript build that runs on webOS 5. The changes are on the [`local-voice` branch](https://github.com/haywirephoenix/AI-Orb/tree/local-voice) of a fork.
 
 Speech recognition runs on [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), with [Parakeet](https://huggingface.co/nvidia/parakeet-tdt_ctc-110m) by NVIDIA and [Moonshine](https://github.com/moonshine-ai/moonshine) by Moonshine AI.

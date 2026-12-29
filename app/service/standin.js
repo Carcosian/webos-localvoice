@@ -41,7 +41,7 @@ var ENGINE_MODE = '/var/lib/webosbrew/localvoice.engine';
 var IDLE_UNLOAD = 5 * 60000;
 var ENGINE_WAIT = 30000;    // how long a phrase may wait for the model to load
 var LOW_MEMORY_RETRY = 60000;
-// Text under the orb while a phrase waits for the model to load. Off: the phrase is heard while
+// A note while a phrase waits for the model to load. Off: the phrase is heard while
 // the model loads and recognised once it has, so there is nothing to wait for before speaking.
 var WAIT_NOTES = false;
 var KEEP_HOLDING = 'Keep holding', PLEASE_WAIT = 'Please wait';
@@ -51,7 +51,6 @@ var TOASTS = '/var/lib/webosbrew/localvoice.toasts';  // there when messages may
 var TUNE = RUN + '/tune', TUNED = RUN + '/tuned';    // asks for the next phrase to set it, and the outcome
 var TUNE_WAIT = 60000;
 var APP_ID = 'com.haywire.localvoice';
-var CARD_APP = APP_ID + '.card';
 var MANAGER = 'luna://com.webos.applicationManager/';
 var IME = 'luna://com.webos.service.ime/';
 var YOUTUBE = 'youtube.leanback.v4';
