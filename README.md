@@ -4,7 +4,8 @@
 
 ## Screenshots
 
-![Glasshouse control tab with the Mic button](images/glasshouse-control.jpg)
+<img src="images/glasshouse-control.jpg" alt="Glasshouse control tab with the Mic button" width="300">
+
 ![TV app main screen](images/tv-main.png)
 ![Patches screen](images/tv-patches.png)
 
