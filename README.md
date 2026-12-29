@@ -1,10 +1,13 @@
 # Local Voice (modified fork)
 > AI assistance: this fork's changes were made with the help of AI (Claude). It has been tested on limited hardware. Use it at your own risk.
+
 ![Voice search from Glasshouse: Jellyfin, Nuvio and YouTube](images/demo.gif)
 
 ## Screenshots
 
-<img src="images/glasshouse-control.jpg" alt="Glasshouse control tab with the Mic button" width="300">
+<p align="center">
+  <img src="images/glasshouse-control.jpg" alt="Glasshouse control tab with the Mic button" width="300">
+</p>
 
 ![TV app main screen](images/tv-main.png)
 ![Patches screen](images/tv-patches.png)
