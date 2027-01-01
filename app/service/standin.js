@@ -11,6 +11,7 @@ var http = require('http');
 var Detector = require('./detector');
 var Models = require('./models');
 var auth = require('./auth');
+var episodes = require('./episodes');
 
 var NAME = 'com.webos.service.voiceconductor';
 var API = '/usr/share/luna-service2/api-permissions.d/' + NAME + '.api.json';
@@ -727,6 +728,7 @@ function askField(done) {
   });
 }
 function place(text) {
+  asked++;
   if (field) {
     bus(MANAGER + 'getForegroundAppInfo', {}, function (o) {
       // In Nuvio and Jellyfin each phrase is a new search: commands still work, and other words
@@ -741,6 +743,8 @@ function place(text) {
       var said = extraWords(text);
       var search = youtubeCommand(said);
       if (search) return youtube(search);
+      var wanted = wantedEpisode(said, o.appId);
+      if (wanted) return openEpisode(wanted);
       search = nuvioCommand(said);
       if (search) {
         if (o.appId === NUVIO) return type(search);
@@ -768,6 +772,8 @@ function place(text) {
     if (o.appId !== APP_ID) {
       var search = youtubeCommand(said);
       if (search) return youtube(search);
+      var wanted = wantedEpisode(said, o.appId);
+      if (wanted) return openEpisode(wanted);
       search = nuvioCommand(said);
       if (search && nuviopatch.patched()) return nuvio(search, true);
       search = jellyfinCommand(said);
@@ -785,9 +791,9 @@ function place(text) {
   });
 }
 // Extra words for app names, easier for small models than made-up names. To change them, put lines
-// such as stream=nuvio in this file; it then replaces the list below.
+// such as stapler=nuvio in this file; it then replaces the list below.
 var WORDS = '/var/lib/webosbrew/localvoice.words';
-var EXTRA_WORDS = 'stream=nuvio\nserve=jellyfin\ntube=youtube';
+var EXTRA_WORDS = 'stapler=nuvio\nladder=jellyfin';
 // Swaps an extra word for the app's name, only where a command names the app.
 function extraWords(text) {
   var list = EXTRA_WORDS;
@@ -868,6 +874,43 @@ function nuvio(text, go) {
   log('handing to Nuvio search');
   bus(MANAGER + 'launch', {id: NUVIO, params: {localvoice: {nuvioSearch: text, at: Date.now(), go: !!go}}});
   showHeard(text, '');
+}
+// A season or episode named for Nuvio or Jellyfin, with its word or while that app is in front.
+// Needs that app's patch.
+function wantedEpisode(said, appId) {
+  var nv = nuvioCommand(said), jf = jellyfinCommand(said);
+  var app = nv ? NUVIO : jf ? JELLYFIN : appId;
+  var patch = app === NUVIO ? nuviopatch : app === JELLYFIN ? jellyfinpatch : null;
+  if (!patch || !patch.patched()) return null;
+  var wanted = episodes.parse(nv || jf || said);
+  if (wanted) wanted.app = app;
+  return wanted;
+}
+var asked = 0;  // so a slow lookup does not act after a newer phrase
+// Looks the show up with curl, as node 8's certificates are old, then opens it by Nuvio's own
+// title link. A show that cannot be looked up is searched for by name instead.
+function openEpisode(wanted) {
+  var mine = asked;
+  var label = 'season ' + wanted.season + (wanted.episode === null ? '' : ', episode ' + wanted.episode);
+  if (wanted.app === JELLYFIN) {
+    log('looking up an episode in Jellyfin');
+    bus(MANAGER + 'launch', {id: JELLYFIN, params: {localvoice: {jellyfinSearch: wanted.title, at: Date.now(), go: true,
+      jellyfinEpisode: {title: wanted.title, season: wanted.season, episode: wanted.episode}}}});
+    return showHeard(wanted.title + ', ' + label, '');
+  }
+  log('looking up a show for Nuvio');
+  cp.execFile('curl', ['-fsSL', '--connect-timeout', '5', '--max-time', '10', episodes.url(wanted.title)],
+    {timeout: 12000, maxBuffer: 4194304}, function (err, out) {
+      if (mine !== asked) return;
+      var show = err ? null : episodes.pick(out, wanted.title);
+      if (!show) {
+        warn(err ? 'show lookup failed' : 'no show found');
+        return nuvio(wanted.title, true);
+      }
+      bus(MANAGER + 'launch', {id: NUVIO, params: {contentTarget: 'nuvio://series/' + show.id,
+        localvoice: {nuvioEpisode: {id: show.id, season: wanted.season, episode: wanted.episode}, at: Date.now()}}});
+      showHeard(show.name + ', ' + label, '');
+    });
 }
 function jellyfin(text, go) {
   log('handing to Jellyfin search');

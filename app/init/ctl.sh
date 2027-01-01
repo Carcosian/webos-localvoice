@@ -361,7 +361,7 @@ stop() {
 case "$1" in
     # keywords [add WORD APP | remove WORD]: prints the list afterwards.
     keywords)
-        [ -f "$KEYWORDS" ] || printf 'stream=nuvio\nserve=jellyfin\ntube=youtube\n' > "$KEYWORDS"
+        [ -f "$KEYWORDS" ] || printf 'stapler=nuvio\nladder=jellyfin\n' > "$KEYWORDS"
         case "$3" in
             ''|*[!a-z0-9]*|open|search|on|for) ;;
             *)

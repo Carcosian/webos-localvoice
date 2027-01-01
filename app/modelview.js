@@ -51,55 +51,34 @@ window.ModelView = (function () {
   function allow(button, on) {
     if (button !== pressed) button.disabled = !on;
   }
+  // Only for a pointer, which shows the list by hovering or clicking. A span, not a button, so the
+  // remote's arrow keys never land on it.
   function languageTag(m, header) {
     var codes = m.languages || [];
-    if (!codes.length) return null;
+    if (!codes.length) return;
     var wrap = el('div', 'languages', header);
-    var button = el('button', 'language-tag', wrap);
+    var tag = el('span', 'language-tag', wrap);
     var names = el('ul', 'language-list', wrap);
     var count = codes.length + (codes.length === 1 ? ' language' : ' languages');
-    var pinned = false;
-    button.type = 'button';
-    button.textContent = codes.length > 3 ? count : codes.join(', ').toUpperCase();
-    button.setAttribute('aria-label', 'Supported languages for ' + m.name + ', ' + count);
-    button.setAttribute('aria-controls', names.id = 'languages-' + m.id);
+    tag.textContent = codes.length > 3 ? count : codes.join(', ').toUpperCase();
     names.setAttribute('aria-label', 'Supported languages');
     codes.forEach(function (code) { el('li', '', names).textContent = LANGUAGES[code] || code; });
 
     function hide() {
-      pinned = false;
       names.hidden = true;
-      button.setAttribute('aria-expanded', 'false');
       if (dismissLanguages === hide) dismissLanguages = null;
     }
     function show() {
       if (dismissLanguages && dismissLanguages !== hide) dismissLanguages();
       dismissLanguages = hide;
       names.hidden = false;
-      button.setAttribute('aria-expanded', 'true');
-      var below = list.parentNode.getBoundingClientRect().bottom - button.getBoundingClientRect().bottom;
+      var below = list.parentNode.getBoundingClientRect().bottom - tag.getBoundingClientRect().bottom;
       names.className = 'language-list' + (below < names.getBoundingClientRect().height ? ' above' : '');
     }
     hide();
     wrap.addEventListener('mouseenter', show);
-    wrap.addEventListener('mouseleave', function () { if (!pinned) hide(); });
-    button.addEventListener('click', function () {
-      if (pinned) return hide();
-      button.focus();
-      pinned = true;
-      show();
-    });
-    wrap.addEventListener('focusout', function (e) { if (!wrap.contains(e.relatedTarget)) hide(); });
-    button.addEventListener('keydown', function (e) {
-      if (names.hidden) return;
-      if (e.keyCode === 27 || e.keyCode === 461) hide();
-      else if (pinned && (e.keyCode === 38 || e.keyCode === 40) && names.scrollHeight > names.clientHeight) {
-        names.scrollTop += e.keyCode === 38 ? -30 : 30;
-      } else return;
-      e.preventDefault();
-      e.stopPropagation();
-    });
-    return button;
+    wrap.addEventListener('mouseleave', hide);
+    tag.addEventListener('click', show);
   }
   function item(m) {
     if (items[m.id]) return items[m.id];
@@ -108,7 +87,7 @@ window.ModelView = (function () {
     var title = el('h2', '', header);
     title.textContent = m.name;
     if (m.recommended) el('span', 'tag', title).textContent = 'Recommended';
-    it.language = languageTag(m, header);
+    languageTag(m, header);
     var memory = m.headroomMB ? m.memoryMB + ' MiB memory budget' : 'about ' + m.memoryMB + ' MiB of memory';
     el('p', 'facts', row).textContent = mb(m.bytes) + ' MB download, ' + m.diskMB + ' MiB on disk, ' + memory +
       (m.speed ? ', ' + m.speed : '');
@@ -223,7 +202,6 @@ window.ModelView = (function () {
     Object.keys(items).forEach(function (id) {
       var it = items[id];
       var r = [it.primary, it.remove].filter(usable);
-      if (it.language) r.push(it.language);
       if (r.length) rows.push(r);
     });
     rows.push([closeButton]);
@@ -277,5 +255,7 @@ window.ModelView = (function () {
     timer = setInterval(poll, POLL);
   }
   closeButton.addEventListener('click', close);
+  // Using the arrow keys hides the pointer without moving it off the tag, so close the list.
+  document.addEventListener('keydown', function () { if (dismissLanguages) dismissLanguages(); });
   return {open: open, close: close, rows: focusRows, isOpen: function () { return !!timer; }};
 })();

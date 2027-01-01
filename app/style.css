@@ -137,8 +137,8 @@ footer { flex: none; margin-top: 2px; text-align: center; font-size: 10.5px; col
 .model h2 { font-size: 15px; font-weight: 700; }
 .model h2 .tag { margin-left: 10px; padding: 2px 8px; border-radius: 9px; background: #fff; color: #10161d; font-size: 11px; font-weight: 700; vertical-align: 2px; }
 .languages { position: relative; flex: none; margin-left: 8px; }
-.language-tag { border: 1px solid var(--border); border-radius: 12px; background: var(--panel-2); padding: 3px 9px; color: var(--text); font: 600 11px var(--font); cursor: pointer; }
-.language-tag:hover, .language-tag:focus { color: #10161d; background: #fff; border-color: #fff; }
+.language-tag { display: inline-block; border: 1px solid var(--border); border-radius: 12px; background: var(--panel-2); padding: 3px 9px; color: var(--text); font: 600 11px var(--font); cursor: pointer; }
+.language-tag:hover { color: #10161d; background: #fff; border-color: #fff; }
 .language-list { position: absolute; top: 100%; right: 0; z-index: 2; min-width: 110px; max-height: 135px; overflow-y: auto; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); color: var(--text); font-size: 12px; line-height: 1.65; list-style: none; }
 .language-list.above { top: auto; bottom: 100%; }
 .model-description { margin-top: 6px; font-size: 12px; }
